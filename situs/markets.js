@@ -20,34 +20,31 @@ function chart(points) {
   svg.append(s("text", { x: 4, y: 146, fill: "#fff", "font-size": 12 }, new Date(x0 * 1000).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric" }) + " to now"));
   return svg;
 }
-async function detail() {
-  const mine = ++turn, box = $("rinci"), T = encodeURIComponent(active);
+let points = [], ref = null;
+const lilin = candleChart({ onTick: () => detail(true), lines: () => el("div", {}, chart(points), ...(ref ? [el("p", { className: "catatan", textContent: `Dashed line: ${ref.source}, ${usd(ref.price)}.` })] : [])) });
+async function detail(quiet = false) {
+  const mine = quiet ? turn : ++turn, box = $("rinci"), T = encodeURIComponent(active);
   try {
-    const [d, h, ac] = await Promise.all([api(`compare?ticker=${T}&amount=1000`), api(`history?ticker=${T}&days=7`), api(`actions?ticker=${T}`)]);
+    const [d, h, ac] = await Promise.all([api(`compare?ticker=${T}&amount=1000`), quiet ? null : api(`history?ticker=${T}&days=7`), api(`actions?ticker=${T}`)]);
     if (mine !== turn) return;
     const unit = d.unit === "oz" ? "oz" : "shares", one = d.unit === "oz" ? "ounce" : "share", day = t => new Date(t).toLocaleDateString("en-US", { month: "short", day: "numeric" });
     const notes = [...ac.scheduled.map(x => `${x.issuerName} will change ${unit} per token from ${num(x.from, 4)} to ${num(x.to, 4)}${x.at ? " on " + day(x.at) : ""}.`),
       ...ac.changes.slice(-3).map(x => `${NAMES[x.issuer] ?? x.issuer} changed ${unit} per token from ${num(x.from, 4)} to ${num(x.to, 4)} on ${day(x.at)}.`)];
-    box.replaceChildren(el("h2", { textContent: d.ticker }), el("p", { textContent: `${d.name}. What $1,000 gets you, before fees.` }),
-      ...notes.map(t => el("p", { className: "aviso", textContent: t })), chart(h.points),
-      ...(d.reference ? [el("p", { className: "catatan", textContent: `Dashed line: ${d.reference.source}, ${usd(d.reference.price)}.` })] : []),
-      el("ol", {}, ...d.quotes.map(q => el("li", {}, el("b", { textContent: q.shares ? `${num(q.shares, 4)} ${unit}` : "Not ranked" }), el("strong", {}, who(q.issuer, q.issuerName)),
+    const rows = el("ol", { ariaLive: "off" }, ...d.quotes.map(q => el("li", {}, el("b", { textContent: q.shares ? `${num(q.shares, 4)} ${unit}` : "Not ranked" }), el("strong", {}, who(q.issuer, q.issuerName)),
         el("span", { textContent: q.unavailable ?? `${usd(q.pricePerShare)} per ${one}` }),
         ...(q.premiumPercent === null ? [] : [el("span", { textContent: `${q.premiumPercent >= 0 ? "+" : ""}${num(q.premiumPercent, 2)}% against the reference price` })]),
         el("span", { textContent: `${short(q.volume24h)} traded in 24 hours${q.thin ? ", so your price may differ a lot" : ""}` }),
         ...(q.paused === null ? [] : [el("span", { textContent: q.paused ? "Paused by the issuer" : "Not paused" })]),
         ...(q.networks?.length ? [el("span", { textContent: "Networks: " + q.networks.join(", ") })] : []),
         ...(q.minOrder ? [el("span", { textContent: `Issuer minimum order: ${usd(q.minOrder)}` })] : []),
-        ...(q.address ? [el("span", {}, "Contract ", EXPLORER[q.chain] ? el("a", { href: EXPLORER[q.chain] + q.address, target: "_blank", rel: "noopener", textContent: q.address }) : q.address)] : [])))));
-    if (!calm()) {
-      enter(box, 0, 10);
-      box.querySelectorAll("polyline").forEach((l, i) => {      // lines draw themselves in, the reference fades in
-        if (l.hasAttribute("stroke-dasharray")) return void l.animate([{ opacity: 0 }, { opacity: .8 }], { duration: 900, delay: 500, easing: EASE, fill: "backwards" });
-        const len = l.getTotalLength(); l.style.strokeDasharray = len;
-        l.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 1200, delay: 120 * i, easing: EASE, fill: "backwards" });
-      });
-    }
-  } catch (e) { if (mine === turn) box.replaceChildren(el("p", { textContent: e.message })); }
+        ...(q.address ? [el("span", {}, "Contract ", EXPLORER[q.chain] ? el("a", { href: EXPLORER[q.chain] + q.address, target: "_blank", rel: "noopener", textContent: q.address }) : q.address)] : []))));
+    points = h?.points ?? points; ref = d.reference;
+    if (quiet) { const old = box.querySelector("ol"); if (box.querySelector("h2")?.textContent === d.ticker && !old.contains(document.activeElement)) old.replaceWith(rows); return; }
+    box.replaceChildren(el("h2", { textContent: d.ticker }), el("p", { textContent: `${d.name}. What $1,000 gets you, before fees.` }),
+      ...notes.map(t => el("p", { className: "aviso", textContent: t })), lilin.host, rows);
+    lilin.show(d);
+    if (!calm()) enter(box, 0, 10);
+  } catch (e) { if (mine === turn && !quiet) box.replaceChildren(el("p", { textContent: e.message })); }
 }
 function list() {
   const c = $("cari").value.trim().toLowerCase(), who = $("penerbit").value, view = $("lihat").value;
@@ -69,6 +66,7 @@ function list() {
 }
 ["cari", "penerbit", "lihat"].forEach(i => $(i).addEventListener("input", () => { shown = STEP; list(); }));
 $("lagi").addEventListener("click", () => { shown += STEP; list(); });
-const load = async () => { assets = await loadAssets(() => { $("kosong").textContent = "Collecting the first prices. This takes about a minute."; }); if (!assets.some(a => a.ticker === active)) active = assets.find(a => a.comparable > 1)?.ticker ?? assets[0].ticker; list(); detail(); };
+let drawn = false;
+const load = async () => { assets = await loadAssets(() => { $("kosong").textContent = "Collecting the first prices. This takes about a minute."; }); if (!assets.some(a => a.ticker === active)) active = assets.find(a => a.comparable > 1)?.ticker ?? assets[0].ticker; list(); if (!drawn) { drawn = true; detail(); } };
 load().catch(e => { $("kosong").hidden = false; $("kosong").textContent = e.message; });
 setInterval(() => load().catch(() => {}), 5 * 60e3);

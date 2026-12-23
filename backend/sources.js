@@ -92,7 +92,7 @@ export async function prices(platforms) {
         for (const x of list) {
           const ticker = cfg.ticker(x.symbol);
           if (!ticker || !(x.current_price > 0) || !(cfg.ids ? x.id === cfg.ids : /robinhood|ondo|xstock/.test(x.id))) continue;
-          rows.push({ issuer, ticker, name: cfg.ids ? "Gold" : cleanName(x.name), networks: chains(platforms[x.id]), symbol: x.symbol, token: x.current_price, volume: x.total_volume ?? 0, at: x.last_updated, address: platforms[x.id]?.[cfg.chain] ?? null, chain: cfg.chain, bsc: platforms[x.id]?.["binance-smart-chain"] || null, solana: platforms[x.id]?.solana || null });
+          rows.push({ issuer, id: x.id, ticker, name: cfg.ids ? "Gold" : cleanName(x.name), networks: chains(platforms[x.id]), symbol: x.symbol, token: x.current_price, volume: x.total_volume ?? 0, at: x.last_updated, address: platforms[x.id]?.[cfg.chain] ?? null, chain: cfg.chain, bsc: platforms[x.id]?.["binance-smart-chain"] || null, solana: platforms[x.id]?.solana || null });
         }
         if (list.length < 250) break;
         await wait(1500);
@@ -104,6 +104,13 @@ export async function prices(platforms) {
   const best = new Map();
   for (const r of rows) { const k = r.issuer + r.ticker, o = best.get(k); if (!o || r.volume > o.volume) best.set(k, r); }
   return { rows: [...best.values()], errors };
+}
+
+/** The newest price of a few tokens, seconds old. One request covers them all; no key, so a Demo key's monthly allowance is not spent here. */
+export async function livePrices(ids) {
+  const r = await fetch(`${CG}/simple/price?ids=${ids.map(encodeURIComponent).join(",")}&vs_currencies=usd&include_last_updated_at=true`, { headers: UA, signal: AbortSignal.timeout(10000) });
+  if (!r.ok) throw new Error(`api.coingecko.com answered ${r.status}`);
+  return await r.json();
 }
 
 /** Shares per token and pause state, read from each issuer. Keyed by issuer:ticker. */

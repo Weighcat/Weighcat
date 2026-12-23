@@ -32,7 +32,7 @@ async function weigh() {
     const ok = d.quotes.filter(q => q.shares), [a, b] = ok;
     if (!a) say(`No issuer of ${d.name} has a usable price right now.`);
     else say(el("strong", { textContent: `${a.issuerName} gets you ${qty(d, a.shares)}` }), b ? `, ${num(d.leadPercent, 2)}% more than ${b.issuerName}.` : ". No other issuer can be compared right now.");
-    const key = d.ticker + d.amount, fresh = key !== shown;   // animate a new choice, not the quiet refresh each minute
+    const key = d.ticker + d.amount, fresh = key !== shown;   // animate a new choice, not the quiet live refresh
     shown = key; tilt(a ?? { issuer: "", shares: 0 }, b);
     if (fresh) enter($("hasil"));
   } catch (e) { if (mine === turn) say(e.message); }
@@ -78,7 +78,7 @@ $("form").addEventListener("submit", e => { e.preventDefault(); weigh(); });
 loadAssets(() => { $("hasil").textContent = "Collecting the first prices. This takes about a minute."; }).then(list => {
   assets = list;
   $("lainnya").append(...list.filter(a => a.comparable > 1 && !TABS.includes(a.ticker)).map(a => el("option", { value: a.ticker, textContent: `${a.ticker}, ${a.name}` })));
-  weigh(); example(current); setInterval(() => { weigh(); example(current, true); }, 60e3);
+  weigh(); example(current); setInterval(() => { if (!document.hidden) weigh(); }, 15e3);
 }).catch(e => { $("hasil").textContent = e.message; });
 
 $("balik").addEventListener("click", e => {
@@ -87,7 +87,7 @@ $("balik").addEventListener("click", e => {
 });
 
 // The example table: pick a stock, see each issuer's price for one share.
-const TABS = ["AAPL", "NVDA", "TSLA", "SPY", "XAU"]; let current = "AAPL", shownTable = "", tableTurn = 0;
+const TABS = ["AAPL", "NVDA", "TSLA", "SPY", "XAU"]; const lilin = candleChart({ onTick: () => example(current, true) }); $("lilin").append(lilin.host); let current = "AAPL", shownTable = "", tableTurn = 0;
 async function example(t, quiet = false) {
   current = t; const mine = ++tableTurn;
   try {
@@ -99,7 +99,7 @@ async function example(t, quiet = false) {
     $("tabel").replaceChildren(...d.quotes.map(q => el("tr", { className: q === a && b ? "menang" : "" },
       el("th", { scope: "row" }, who(q.issuer, q.issuerName + (q === a && b ? " (most shares)" : ""))),
       ...[q.sharesPerToken ? num(q.sharesPerToken, 4) : "Unknown", q.pricePerShare ? usd(q.pricePerShare) : "Unknown", short(q.volume24h), q.shares ? num(q.shares, 4) : q.unavailable].map(x => el("td", { textContent: x })))));
-    if (!quiet || shownTable !== d.ticker) { shownTable = d.ticker; [...$("tabel").children].forEach((r, i) => enter(r, 70 * i, 6)); }
+    if (!quiet || shownTable !== d.ticker) { shownTable = d.ticker; lilin.show(d); [...$("tabel").children].forEach((r, i) => enter(r, 70 * i, 6)); }
   } catch (e) { if (mine === tableTurn) $("tabel").replaceChildren(el("tr", {}, el("td", { colSpan: 5, textContent: e.message }))); }
 }
 $("tabs").addEventListener("click", e => {

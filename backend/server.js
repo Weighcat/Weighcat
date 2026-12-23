@@ -1,5 +1,5 @@
 import http from "node:http"; import fs from "node:fs"; import { readFile } from "node:fs/promises"; import path from "node:path"; import { fileURLToPath } from "node:url";
-import { Market } from "./market.js"; import { handleMcp } from "./mcp.js"; import { Admin, CHAINS, cookieOf } from "./admin.js";
+import { Market, STEPS } from "./market.js"; import { handleMcp } from "./mcp.js"; import { Admin, CHAINS, cookieOf } from "./admin.js";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), SITE = path.resolve(HERE, "../situs");
 const PORT = +(process.env.PORT || 4173), HOST = process.env.HOST || "127.0.0.1";
@@ -36,7 +36,11 @@ export function api(market, url) {
   switch (url.pathname) {
     case "/api/status": return { ready: !!market.updated, updatedAt: market.updated, assets: market.assets.size, errors: market.errors };
     case "/api/assets": return { updatedAt: market.updated, assets: market.list() };
-    case "/api/compare": { const r = market.compare(readTicker(q.get("ticker")), readAmount(q.get("amount"))); if (!r) throw new Bad("Unknown ticker", 404); return r; }
+    case "/api/candles": {
+      const t = readTicker(q.get("ticker")), m = Number(q.get("minutes") ?? 15); if (!STEPS.includes(m)) throw new Bad(`minutes must be one of ${STEPS.join(", ")}`);
+      market.live(t); const r = market.candles(t, q.get("issuer") ?? "", m); if (!r) throw new Bad("Unknown ticker or issuer", 404); return r;
+    }
+    case "/api/compare": { const t = readTicker(q.get("ticker")), n = readAmount(q.get("amount")); market.live(t); const r = market.compare(t, n); if (!r) throw new Bad("Unknown ticker", 404); return r; }
     case "/api/actions": { const r = market.actions(readTicker(q.get("ticker"))); if (!r) throw new Bad("Unknown ticker", 404); return r; }
     case "/api/history": { const d = Number(q.get("days") ?? 7); if (!(d > 0 && d <= 90)) throw new Bad("days must be from 1 to 90"); return { points: market.history(readTicker(q.get("ticker")), d) }; }
   }

@@ -69,7 +69,7 @@ flowchart LR
 | xStocks | Share | The public xStocks API |
 | Paxos Gold, Tether Gold | Ounce | One token is one ounce |
 
-Prices refresh every 5 minutes and shares per token every hour.
+Prices refresh every 5 minutes, or about every 15 seconds for a stock someone is viewing, and shares per token every hour.
 
 ## Use the data
 
@@ -112,6 +112,7 @@ curl "https://weighcat.xyz/api/compare?ticker=AAPL&amount=1000"
 |---|---|
 | `GET /api/assets` | Every asset, its issuers and the lowest price per share |
 | `GET /api/compare?ticker=AAPL&amount=1000` | Issuers ranked for an amount |
+| `GET /api/candles?ticker=AAPL&issuer=ondo&minutes=15` | Live candles of one issuer, in steps of 5, 15, 60 or 240 minutes |
 | `GET /api/history?ticker=AAPL&days=7` | Recorded price per share, up to 90 days |
 | `GET /api/actions?ticker=AAPL` | Splits and other changes to shares per token |
 | `GET /api/status` | Whether prices are loaded, and any source errors |

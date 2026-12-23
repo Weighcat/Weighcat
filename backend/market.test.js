@@ -87,3 +87,30 @@ test("static files: types and byte ranges", async t => {
   assert.equal((await fetch(b + "/img/cat-loop.webm", { method: "HEAD" })).headers.get("content-type"), "video/webm");
   assert.equal((await fetch(b + "/market.js")).status, 404);
 });
+
+test("live prices: watched tickers only, one request per 15 seconds, never older than what is shown", async () => {
+  const m = make([row("xstocks", 63, { id: "nx" }), row("ondo", 640, { id: "no" }), row("xstocks", 9, { id: "z", ticker: "ZZZ" })], { "ondo:NFLX": { shares: 10, paused: false } }), asked = [], sec = Math.floor(now / 1000), none = async () => ({});
+  const read = v => async ids => { asked.push(ids); return v; }, price = i => m.compare("NFLX", 1, now).quotes.find(q => q.issuer === i).pricePerShare;
+  await m.live("NOPE", now, read({}), none); assert.equal(asked.length, 0);
+  await m.live("nflx", now, read({ nx: { usd: 65, last_updated_at: sec + 5 }, no: { usd: 660, last_updated_at: sec + 5 } }), none);
+  assert.deepEqual(asked, [["nx", "no"]]); assert.equal(price("xstocks"), 65); assert.equal(price("ondo"), 66);      // Ondo is quoted per token, so it is divided
+  await m.live("NFLX", now + 5e3, read({}), none); assert.equal(asked.length, 1);
+  await m.live("NFLX", now + 16e3, read({ nx: { usd: 1, last_updated_at: sec - 60 } }), none); assert.equal(asked.length, 2); assert.equal(price("xstocks"), 65);
+  m.load([row("xstocks", 63, { id: "nx" })], known([row("xstocks", 63)]), now + 20e3); assert.equal(price("xstocks"), 65);   // the slower list does not undo a live price
+  const fail = async () => { throw new Error("429"); }; await m.live("NFLX", now + 40e3, fail, none); await m.live("NFLX", now + 60e3, read({}), none); assert.equal(asked.length, 2);
+  await m.live("NFLX", now + 101e3, read({}), none); assert.equal(asked.length, 3);
+});
+test("candles open at the last known price, leave gaps empty and end on the newest price", () => {
+  const m = make([row("xstocks", 63)], {}), t0 = (Math.floor(now / 1000 / 900) - 5) * 900, add = m.db.prepare("INSERT INTO history VALUES(?,?,?,?)");
+  m.db.exec("DELETE FROM history"); for (const [s, p] of [[0, 10], [300, 14], [600, 12], [900, 13], [2700, 20]]) add.run(t0 + s, "NFLX", "xstocks", p);
+  m.db.prepare("INSERT INTO bars VALUES(?,?,?,?,?,?,?)").run(t0 + 960, "NFLX", "xstocks", 13, 15, 11, 12.5);
+  const c = m.candles("nflx", "xstocks", 15, now).candles.map(k => [(k.at - t0) / 900, k.o, k.h, k.l, k.c]);
+  assert.deepEqual(c.slice(0, 3), [[0, 10, 14, 10, 12], [1, 12, 15, 11, 12.5], [3, 20, 20, 20, 20]]); assert.equal(c.at(-1)[4], 63);
+  assert.equal(m.candles("NFLX", "ondo", 15, now), null);
+});
+test("candles API checks its input", async t => {
+  const m = make([row("xstocks", 63)], {}); m.live = async () => {}; const s = createServer(m); await new Promise(r => s.listen(0, "127.0.0.1", r)); t.after(() => s.close());
+  const code = async p => (await fetch(`http://127.0.0.1:${s.address().port}/api/candles?${p}`)).status;
+  assert.equal(await code("ticker=NFLX&issuer=xstocks&minutes=5"), 200); assert.equal(await code("ticker=NFLX&issuer=xstocks&minutes=7"), 400); assert.equal(await code("issuer=xstocks"), 400);
+  assert.equal(await code("ticker=NFLX&issuer=nope"), 404); assert.equal(await code("ticker=NOPE&issuer=xstocks"), 404);
+});

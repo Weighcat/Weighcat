@@ -130,6 +130,32 @@ footer p{flex:1 1 20rem;font-size:.98rem;color:var(--muted)}
 .rinci svg{display:block;width:100%;height:auto;margin-top:1.2rem}
 .rinci a{overflow-wrap:anywhere}
 .rinci .aviso{margin-top:.9rem;padding:.6rem .9rem;border-radius:10px;background:rgba(255,255,255,.14);font-size:.98rem}
+/* live candles: orange rises, ink falls; on the blue card falling candles are white */
+.lilin{--naik:var(--orange);--turun:var(--ink);--kisi:var(--line);--teks-lilin:var(--muted);--di-turun:#fff;--garis-pil:rgba(43,26,23,.28);--pil:var(--ink);--di-pil:#fff;margin-top:2rem}
+.rinci .lilin{--naik:#f0a04b;--turun:#fff;--kisi:rgba(255,255,255,.2);--teks-lilin:#fff;--di-turun:var(--ink);--garis-pil:rgba(255,255,255,.5);--pil:#fff;--di-pil:var(--collar-deep);margin-top:1.2rem}
+.lilin[hidden]{display:none}
+.lilin-pil{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.6rem}
+.lilin-pil button{min-height:44px;min-width:48px;padding:0 .9rem;border:1px solid var(--garis-pil);border-radius:999px;background:transparent;color:inherit;font:600 .92rem var(--ui);cursor:pointer;transition:background-color .25s var(--ease),color .25s var(--ease)}
+.lilin-pil button:hover{border-color:currentColor}
+.lilin-pil button[aria-pressed=true]{background:var(--pil);color:var(--di-pil);border-color:var(--pil)}
+.lilin-pil img{border-radius:50%;background:#fff}
+.lilin-baca{display:flex;flex-wrap:wrap;gap:.1rem .9rem;min-height:3.2em;margin:.5rem 0 .4rem;font-size:.92rem;font-variant-numeric:tabular-nums;align-content:flex-end}
+.lilin-gambar svg{display:block;margin:0;width:100%;height:auto;touch-action:pan-y;cursor:crosshair}
+.lilin-gambar text{fill:var(--teks-lilin);font:500 12px var(--ui);font-variant-numeric:tabular-nums}
+.lilin-gambar .kisi{stroke:var(--kisi)}
+.lilin-gambar g line{stroke-width:1.6}
+.lilin-gambar .naik line{stroke:var(--naik)}.lilin-gambar .turun line{stroke:var(--turun)}
+.lilin-gambar .naik rect,.lilin-gambar rect.naik{fill:var(--naik)}.lilin-gambar .turun rect,.lilin-gambar rect.turun{fill:var(--turun)}
+.lilin-gambar:has(.pilihan-lilin) g:not(.pilihan-lilin){opacity:.45}
+.lilin-gambar .kini{stroke:var(--teks-lilin);stroke-dasharray:3 4;opacity:.7}
+.lilin-gambar text.kini-teks{font-weight:700;fill:var(--ink)}.lilin-gambar text.kini-teks.turun{fill:var(--di-turun)}
+.lilin-kaki{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem 1rem;margin-top:.5rem;font-size:.9rem;color:var(--teks-lilin)}
+.lilin-kunci{display:flex;align-items:center;gap:.4rem}
+.lilin-kunci i{width:.7rem;height:.7rem;border-radius:3px;background:var(--naik)}.lilin-kunci i.turun{background:var(--turun);margin-left:.7rem}
+.lilin-live::before{content:"";display:inline-block;width:.5rem;height:.5rem;margin-right:.45rem;border-radius:50%;background:#2f9e62}
+.rinci .lilin-live::before{background:#8fe3b4}.lilin-live.lama::before{background:currentColor;opacity:.5}
+.lilin-live:empty{display:none}
+.garis .lilin-pil+.lilin-pil,.garis .lilin-baca,.garis .lilin-kaki{display:none}
 .rinci .catatan{margin-top:.4rem;font-size:.9rem;opacity:.85}
 
 /* docs */

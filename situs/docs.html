@@ -31,7 +31,7 @@
 
 <h2 id="sources">Sources</h2>
 <table><thead><tr><th>Data</th><th>Where from</th><th>Refreshed</th></tr></thead><tbody>
-<tr><td>Token prices and 24h volume</td><td>CoinGecko market data for each issuer’s tokens</td><td>Every 5 minutes</td></tr>
+<tr><td>Token prices and 24h volume</td><td>CoinGecko market data for each issuer’s tokens</td><td>Every 5 minutes, and about every 15 seconds for a stock someone is viewing</td></tr>
 <tr><td>Shares per token, Robinhood</td><td>The token contracts on Robinhood Chain</td><td>Hourly</td></tr>
 <tr><td>Shares per token, Ondo</td><td>Ondo’s synthetic shares oracles on Ethereum and BNB Chain, or its token on Solana where the oracles have no value</td><td>Hourly</td></tr>
 <tr><td>Shares per token, pauses, networks, minimum order, reference quote</td><td>The public xStocks API</td><td>Hourly, reference every 5 minutes</td></tr></tbody></table>
@@ -43,6 +43,7 @@
 <tr><td><code>GET /api/status</code></td><td>Whether prices are loaded, when, and any source errors</td></tr>
 <tr><td><code>GET /api/assets</code></td><td>Every stock with its issuers and lowest price per share</td></tr>
 <tr><td><code>GET /api/compare?ticker=AAPL&amp;amount=1000</code></td><td>Issuers ranked for an amount from 1 to 1,000,000 dollars</td></tr>
+<tr><td><code>GET /api/candles?ticker=AAPL&amp;issuer=ondo&amp;minutes=15</code></td><td>Candles of one issuer’s price per share, in steps of 5, 15, 60 or 240 minutes</td></tr>
 <tr><td><code>GET /api/history?ticker=AAPL&amp;days=7</code></td><td>Recorded price per share per issuer, up to 90 days</td></tr>
 <tr><td><code>GET /api/actions?ticker=AAPL</code></td><td>Scheduled and recent changes to shares per token</td></tr></tbody></table>
 <pre><code>curl "http://localhost:4173/api/compare?ticker=AAPL&amp;amount=1000"
