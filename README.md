@@ -54,6 +54,12 @@ flowchart LR
   C[Price per share] --> D{Can it be<br>trusted?}
   D -- yes --> E[Ranked]
   D -- no --> F[Listed with<br>the reason]
+  classDef plain fill:#FAF5EF,stroke:#D9C9B8,color:#2B1A17
+  classDef key fill:#E8842A,stroke:#A85307,color:#2B1A17
+  classDef good fill:#0F5596,stroke:#0F5596,color:#FFFFFF
+  class A,B,D,F plain
+  class C key
+  class E good
 ```
 
 | Issuer | Compared by | Shares per token come from |
