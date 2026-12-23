@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weighcat: weigh tokenized stocks across issuers</title>
+<meta name="theme-color" content="#ffffff"><meta name="description" content="See how many shares each tokenized stock issuer gives you for your money.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Plus+Jakarta+Sans:wght@200..800&family=Inter:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="style.css"><link rel="icon" href="img/icon.png" type="image/png"><link rel="apple-touch-icon" href="img/icon.png"></head><body>
+<nav class="bar" aria-label="Main"><div class="lebar bar-isi"><a class="nama" href="index.html"><img class="logo" src="img/logo-3d.webp" alt="" width="40" height="40"><span data-nama>Weighcat</span></a><ul class="menu" id="menu"><li><a href="#example">Example</a></li><li><a href="#how">How it works</a></li><li><a href="#use">Use cases</a></li><li><a href="#roadmap">Roadmap</a></li><li><a href="docs.html">Docs</a></li><li class="m"><a class="tombol" href="markets.html">View markets</a></li></ul><div class="kanan"><span class="sosial" data-sosial><a href="#" data-x hidden aria-label="Weighcat on X" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M18.9 2H22l-7.2 8.2L23.3 22h-6.6l-5.2-6.8L5.5 22H2.4l7.7-8.8L1.9 2h6.8l4.7 6.2L18.9 2Zm-1.2 18h1.8L7.4 3.9H5.5L17.7 20Z"/></svg></a><a href="#" data-github hidden aria-label="Weighcat on GitHub" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></span><a class="tombol" href="markets.html">View markets</a><button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span></button></div></div></nav>
+<header class="pembuka dasar"><div class="lebar">
+<div class="tengah">
+<h1>Your dollar buys more shares <span class="aksen">somewhere.</span></h1>
+<p class="sub">Several issuers sell a token for the same stock. Type a stock and see which one gets you the most shares.</p>
+<form class="isian" id="form"><label class="kotak cari"><span>Stock</span><input id="aset" role="combobox" aria-expanded="false" aria-controls="pilihan" aria-autocomplete="list" value="AAPL" autocomplete="off" spellcheck="false" required><ul class="pilihan" id="pilihan" role="listbox" aria-label="Matching stocks" hidden></ul></label><label class="kotak kecil"><span>Amount (USD)</span><input id="uang" type="number" inputmode="decimal" min="10" max="1000000" step="any" value="1000" required></label><button class="tombol" type="submit">Compare</button></form>
+<p class="hasil" id="hasil" aria-live="polite">Loading prices.</p>
+<p class="meta"><span class="tumpuk" aria-hidden="true"><img src="img/logo-robinhood.webp" alt="" width="26" height="26"><img src="img/logo-ondo.webp" alt="" width="26" height="26"><img src="img/logo-xstocks.webp" alt="" width="26" height="26"><img src="img/logo-paxos.webp" alt="" width="26" height="26"><img src="img/logo-tether.webp" alt="" width="26" height="26"></span><span>5 issuers compared, refreshed every 5 minutes</span><a href="#example">See an example</a></p>
+</div>
+<div class="stage" style="--cl:19.81%;--ct:-2.01%;--cw:61.09%;--ch:63.83%"><svg class="panggung" viewBox="0 0 600 610" role="img" aria-labelledby="ketSvg"><title id="ketSvg">A calico cat sitting on a cushion on top of a two-pan balance scale</title>
+<path d="M170 610q0-34 60-34h140q60 0 60 34z" fill="#2b1a17"/>
+<g transform="translate(0 40)"><path d="M292 392h16l10 150h-36z" fill="#e9b44c"/>
+<g id="lengan"><rect x="78" y="384" width="444" height="16" rx="8" fill="#e9b44c"/></g>
+<g class="piring" id="kiri"><path d="M90 392 32 494M90 392l58 102" stroke="#2b1a17" stroke-opacity=".55" stroke-width="2.5"/><rect x="40" y="446" width="100" height="46" rx="10" fill="#e8842a"/><text x="90" y="477" font-size="17"></text><path d="M20 492h140q-10 34-70 34t-70-34z" fill="#f3bcb8"/></g>
+<g class="piring" id="kanan"><path d="M510 392l-58 102M510 392l58 102" stroke="#2b1a17" stroke-opacity=".55" stroke-width="2.5"/><rect x="460" y="446" width="100" height="46" rx="10" fill="#fff" stroke="#2b1a17" stroke-opacity=".45" stroke-width="2"/><text x="510" y="477" font-size="17"></text><path d="M440 492h140q-10 34-70 34t-70-34z" fill="#f3bcb8"/></g></g>
+<image id="dudukan" href="img/seat.webp" x="156.66" y="325.76" width="286.67" height="117.66"/>
+<g transform="translate(0 40)"><circle cx="300" cy="392" r="17" fill="#2b1a17"/><circle cx="300" cy="392" r="7" fill="#e9b44c"/></g>
+<image id="cat" href="img/cat-front.webp" x="148.3" y="4" width="314" height="368"/>
+</svg><video class="catvideo" data-ambient muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1" disablepictureinpicture disableremoteplayback><source src="img/cat-loop.webm" type="video/webm"></video></div>
+</div></header>
+<main>
+<section class="demo" id="example"><div class="lebar">
+<div class="kepala-bagian"><h2 data-reveal>One stock. <span class="aksen">Several issuers.</span></h2>
+<p data-reveal>A token can stand for more or less than one share. Pick a stock to see what each issuer charges for a single share.</p></div>
+<div class="tabs" id="tabs" role="group" aria-label="Example stock" data-reveal><button type="button" data-t="AAPL" aria-pressed="true">AAPL</button><button type="button" data-t="NVDA" aria-pressed="false">NVDA</button><button type="button" data-t="TSLA" aria-pressed="false">TSLA</button><button type="button" data-t="SPY" aria-pressed="false">SPY</button><button type="button" data-t="XAU" aria-pressed="false">Gold</button><label class="lainnya"><span class="sr">More stocks</span><select id="lainnya"><option value="">More</option></select></label></div>
+<h3 id="judulTabel"></h3>
+<div class="gulung" tabindex="0" role="region" aria-label="Issuer comparison table" data-reveal><table><thead id="kepalaTabel"><tr><th scope="col">Issuer</th><th scope="col">Shares per token</th><th scope="col">Price per share</th><th scope="col">24h volume</th><th scope="col">Shares you get</th></tr></thead><tbody id="tabel"></tbody></table></div>
+<details class="baca"><summary>How to read this</summary><p>Each row is one issuer’s token for the stock. Shares per token says how much stock one token stands for. Price per share is the token price divided by that, so the rows compare fairly. The highlighted row gets you the most for the same money. Fees and slippage are not included.</p></details>
+<p class="contoh" data-updated>Loading prices.</p></div></section>
+
+<section class="cara" id="how"><div class="lebar">
+<div class="kepala-bagian"><h2 data-reveal>Same stock. <span class="aksen">Different tokens.</span></h2>
+<p data-reveal>Three things happen before any number reaches the scale.</p></div>
+<div class="kartu" data-stagger>
+<article><span class="ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></span><h3>Match each ticker to its tokens</h3><p>Every stock is linked to the tokens each issuer sells for it, on every network where they exist, so you compare like with like.</p><a href="docs.html#price">Read how prices are worked out</a></article>
+<article><span class="ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 20h12M4 8l8-2 8 2"/><path d="M4 8l-2.5 6a3.2 3.2 0 0 0 5 0zM20 8l-2.5 6a3.2 3.2 0 0 0 5 0z"/></svg></span><h3>Work out the price per share</h3><p>We read how many shares one token stands for and divide. A token that costs $101.20 for 1.012 shares is $100.00 a share.</p><a href="docs.html#ranking">Read how issuers are ranked</a></article>
+<article><span class="ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Read the rules before you buy</h3><p>Pauses, minimum orders, networks and corporate actions sit next to each price, so a low price never hides a catch.</p><a href="docs.html#actions">Read about corporate actions</a></article>
+</div></div></section>
+
+<section class="cek" id="philosophy"><div class="lebar isi"><div><h2 data-reveal>A token is only a wrapper. <span class="aksen">Compare what is inside.</span></h2>
+<p class="pernyataan" data-scrub>Two tokens for the same stock can hold different amounts of stock, follow different rules and carry different risks. Judge them by the share they stand for, and by who can stop them, not by the ticker on the label.</p>
+<dl data-stagger>
+<div><dt>Who is allowed to hold it</dt><dd>Some issuers only allow registered wallets or certain regions. A token can reach your wallet and still be impossible to move.</dd></div>
+<div><dt>Who can stop it</dt><dd>Issuers often reserve the right to halt every transfer or lock a single wallet. Read their terms before you buy.</dd></div>
+<div><dt>Whether the contract is genuine</dt><dd>Anyone can reuse a symbol. Match the contract address with the one published on the issuer’s official site.</dd></div></dl></div>
+<img data-reveal src="img/cat-side.webp" width="675" height="1000" alt="Calico cat waving" loading="lazy"></div></section>
+
+<section class="guna" id="use"><div class="lebar">
+<div class="kepala-bagian"><h2 data-reveal>Issuer details, <span class="aksen">in one place.</span></h2>
+<p data-reveal>The same data runs this site, a JSON API and an MCP server.</p></div>
+<div class="kartu empat" data-stagger>
+<article style="--c:var(--orange)"><h3>For developers</h3><p>Look up a ticker, compare quotes and follow corporate actions through one JSON API.</p><code>GET /api/compare?ticker=AAPL</code><a href="docs.html#api">Read the API</a></article>
+<article style="--c:var(--collar)"><h3>For agents</h3><p>Ask for quotes, history and corporate actions over MCP, without a wallet.</p><code>compare_issuers</code><a href="docs.html#mcp">Read about MCP</a></article>
+<article style="--c:var(--pad)"><h3>For wallets</h3><p>Check pauses and minimum orders before you show a listing to a customer.</p><code>paused · minOrder</code><a href="docs.html#sources">See where it comes from</a></article>
+<article style="--c:var(--brass)"><h3>For market watchers</h3><p>See how far each token sits from a reference price, and how old each price is.</p><code>premiumPercent</code><a href="docs.html#reference">Read about the reference</a></article>
+</div></div></section>
+
+<section class="jalan" id="roadmap"><div class="lebar">
+<div class="kepala-bagian"><h2 data-reveal>From price data <span class="aksen">to your decision.</span></h2>
+<p data-reveal>Choose a stop to see what is live and what comes next.</p></div>
+<div class="jalur" id="jalur" tabindex="0" role="region" aria-label="Roadmap stops">
+<article class="stop"><span class="status">Live</span><h3>Map the issuers</h3><p>Match each ticker with the tokens Robinhood, Ondo, xStocks, Paxos and Tether sell for it.</p><ul><li>Tokens matched by ticker</li><li>Contract addresses on every network</li><li>Gold compared per ounce</li></ul></article>
+<article class="stop"><span class="status">Live</span><h3>Normalize prices</h3><p>Turn every token price into the cost of one share.</p><ul><li>Shares per token read from the issuer</li><li>One price per share for every issuer</li><li>Ranked only when it can be trusted</li></ul></article>
+<article class="stop"><span class="status">Live</span><h3>Flag what to distrust</h3><p>Say plainly when a quote should not be ranked.</p><ul><li>Paused tokens</li><li>Prices over an hour old</li><li>Prices far from the market</li></ul></article>
+<article class="stop"><span class="status">Live</span><h3>Track corporate actions</h3><p>Follow every change to how many shares a token stands for.</p><ul><li>Scheduled changes</li><li>Splits and reverse splits</li><li>Reference price and premium</li></ul></article>
+<article class="stop"><span class="status">Live</span><h3>Connect agents</h3><p>Give tools and assistants the same data you see here.</p><ul><li>JSON API without a key</li><li>MCP server with four tools</li><li>Written documentation</li></ul></article>
+<article class="stop"><span class="status next">Planned</span><h3>Preview a swap</h3><p>Connect a wallet and preview the swap that would get you the most shares. Nothing is signed or sent for you.</p><ul><li>Wallet connection</li><li>Route preview</li><li>Eligibility by region</li></ul></article>
+</div>
+<div class="kontrol"><button class="garis" id="sebelum" type="button">Previous</button><div class="titik" id="titik"></div><button class="garis" id="sesudah" type="button">Next</button></div>
+</div></section>
+
+<section class="tanya" id="questions"><div class="lebar isi"><h2 data-reveal>A few things <span class="aksen">worth knowing.</span></h2><div data-stagger>
+<details open><summary>What is this site?</summary><p>A comparison tool for tokenized stocks, ETFs and gold. It shows what each issuer’s token costs for one share, so you can see the best deal.</p></details>
+<details><summary>Why compare the same stock across issuers?</summary><p>Each issuer packs a different amount of stock into a token and sets its own rules, so the same stock can cost different amounts.</p></details>
+<details><summary>Do I need a wallet?</summary><p>No. Comparing needs no wallet and no sign-up, and we never ask for wallet details.</p></details>
+<details><summary>Can I trade here?</summary><p>Not today. This site compares and explains. To buy, go to the issuer.</p></details>
+<details><summary>Why might a quote be unavailable?</summary><p>A token can be paused, its price can be old or far from the market, or its issuer may not publish shares per token. We list it with the reason instead of ranking it.</p></details>
+<details><summary>Are these live market prices?</summary><p>They are recent market prices, collected every five minutes. The price you get when trading can differ, especially for tokens with little volume.</p></details>
+<details><summary>Why does the scale tilt?</summary><p>The lower pan gets you more shares. We exaggerate the tilt so small differences stay visible; the table has the exact figures.</p></details></div></div></section>
+
+<section class="penutup" id="start"><div class="lebar"><h2 data-reveal>Know before <span class="aksen">you swap.</span></h2>
+<p data-reveal>Pick any stock and see which issuer gets you the most, in seconds. No wallet and no sign-up.</p>
+<a class="tombol" id="balik" href="#" data-reveal>Compare a stock</a>
+<div class="adegan" data-reveal><video data-ambient muted loop playsinline preload="metadata" poster="img/coins-poster.webp" aria-hidden="true" tabindex="-1" disablepictureinpicture disableremoteplayback><source src="img/coins-loop.webm" type="video/webm"></video><img src="img/coins-poster.webp" alt="" width="960" height="540" loading="lazy"></div></div></section>
+</main>
+<footer><div class="lebar"><span class="nama"><img class="logo" src="img/logo-3d.webp" alt="" width="40" height="40"><span data-nama>Weighcat</span></span><span class="sosial" data-sosial><a href="#" data-x hidden aria-label="Weighcat on X" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M18.9 2H22l-7.2 8.2L23.3 22h-6.6l-5.2-6.8L5.5 22H2.4l7.7-8.8L1.9 2h6.8l4.7 6.2L18.9 2Zm-1.2 18h1.8L7.4 3.9H5.5L17.7 20Z"/></svg></a><a href="#" data-github hidden aria-label="Weighcat on GitHub" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></span><p>For information only, not investment advice. Not affiliated with any company or issuer. Names and logos belong to their owners and only identify each issuer.</p><a href="markets.html">View markets</a><div class="ca" data-ca hidden></div></div></footer>
+<button class="ambient" data-motion-toggle type="button" hidden>Pause motion</button>
+<script src="nav.js"></script><script src="data.js"></script><script src="motion.js"></script><script src="home.js"></script><script src="token.js"></script></body></html>

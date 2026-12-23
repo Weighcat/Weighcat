@@ -1,0 +1,15 @@
+# Only the site and its server are published. Everything else stays local.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/.github/
+!/situs/
+!/backend/
+# never publish: passwords, settings and collected data
+backend/ADMIN-PASSWORD*.txt
+backend/admin.json
+backend/token.json
+backend/links.json
+backend/*.db*
+.env*

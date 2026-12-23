@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Weighcat">
+<defs><clipPath id="c"><path d="M10 36V8l16 10q6-1.600 12 0L54 8v28a22 20 0 0 1-44 0Z"/></clipPath></defs>
+<path d="M10 36V8l16 10q6-1.600 12 0L54 8v28a22 20 0 0 1-44 0Z" fill="#fff"/>
+<g clip-path="url(#c)"><path d="M0 0H34L28 20 24 34 0 38Z" fill="#e8842a"/><path d="M44 0H64V44H52L46 24Z" fill="#2b1a17"/></g>
+<path d="M10 36V8l16 10q6-1.600 12 0L54 8v28a22 20 0 0 1-44 0Z" fill="none" stroke="#0b2a4a" stroke-width="3.4" stroke-linejoin="round"/>
+<ellipse cx="23.500" cy="36" rx="3.200" ry="4.200" fill="#0b2a4a"/><ellipse cx="40.500" cy="36" rx="3.200" ry="4.200" fill="#0b2a4a"/>
+<circle cx="24.600" cy="34.300" r="1.100" fill="#fff"/><circle cx="41.600" cy="34.300" r="1.100" fill="#fff"/>
+<path d="M29 43.600h6L32 47Z" fill="#e8842a" stroke="#0b2a4a" stroke-width="1.400" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 72" role="img" aria-label="Weighcat">
+<defs><clipPath id="h"><ellipse cx="40" cy="38" rx="28" ry="23"/></clipPath>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#d9962b"/></linearGradient></defs>
+<path d="M13 36 14.5 9Q14.8 6.6 17 7.8L35 18Z" fill="#e8842a"/><path d="M67 36 65.5 9Q65.2 6.6 63 7.8L45 18Z" fill="#2b1a17"/>
+<path d="M18.5 29 19.4 15.5 29.5 21Z" fill="#f3a9a4"/><path d="M61.5 29 60.6 15.5 50.5 21Z" fill="#f3a9a4"/>
+<ellipse cx="40" cy="38" rx="28" ry="23" fill="#fff" stroke="#2b1a17" stroke-width="2.4"/>
+<g clip-path="url(#h)"><circle cx="21" cy="26" r="18" fill="#e8842a"/><circle cx="62" cy="29" r="14" fill="#2b1a17"/></g>
+<ellipse cx="40" cy="38" rx="28" ry="23" fill="none" stroke="#2b1a17" stroke-width="2.4"/>
+<ellipse cx="29" cy="40" rx="5.2" ry="6" fill="#fff"/><ellipse cx="51" cy="40" rx="5.2" ry="6" fill="#fff"/>
+<ellipse cx="29" cy="40.3" rx="4.2" ry="5" fill="#3f9a3c"/><ellipse cx="51" cy="40.3" rx="4.2" ry="5" fill="#3f9a3c"/>
+<ellipse cx="29" cy="40.8" rx="1.8" ry="3.2" fill="#14100f"/><ellipse cx="51" cy="40.8" rx="1.8" ry="3.2" fill="#14100f"/>
+<circle cx="27.6" cy="38.2" r="1.4" fill="#fff"/><circle cx="49.6" cy="38.2" r="1.4" fill="#fff"/>
+<path d="M37.4 46.4h5.2L40 49.6Z" fill="#f08c8c"/><path d="M40 49.6v2M36 53q2 2 4 0q2 2 4 0" fill="none" stroke="#2b1a17" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="14" y="63.5" width="52" height="4.2" rx="2.1" fill="url(#g)"/><path d="M40 67.7 36 72h8Z" fill="url(#g)"/>
+</svg>

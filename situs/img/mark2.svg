@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Weighcat">
+<path d="M13 34V9l14.5 9q4.5-1 9 0L51 9v25a19 22 0 0 1-38 0Z" fill="#fff" stroke="#0b2a4a" stroke-width="3.6" stroke-linejoin="round"/>
+<path d="M20.5 37.2 43.5 32.8" stroke="#0b2a4a" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="22.5" cy="36.8" r="4.4" fill="#e8842a"/><circle cx="41.5" cy="33.2" r="4.4" fill="#0b2a4a"/>
+<path d="M32 36 27.6 46h8.8Z" fill="#0b2a4a" stroke="#0b2a4a" stroke-width="1.6" stroke-linejoin="round"/>
+</svg>

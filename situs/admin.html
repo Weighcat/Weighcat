@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin - Weighcat</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Plus+Jakarta+Sans:wght@200..800&family=Inter:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="style.css"><link rel="icon" href="img/icon.png" type="image/png"><link rel="apple-touch-icon" href="img/icon.png"></head><body>
+<link rel="stylesheet" href="style.css"></head><body class="adm">
+<main class="adm-box">
+<a class="nama" href="index.html"><img class="logo" src="img/logo-3d.webp" alt="" width="40" height="40"><span>Weighcat</span></a>
+<h1>Admin</h1>
+
+<form id="masuk" class="adm-card" autocomplete="off">
+<p class="adm-hint">Sign in with the admin password. It was written to <code>backend/ADMIN-PASSWORD.txt</code> the first time the server started.</p>
+<label>Password<input id="pw" type="password" autocomplete="current-password" required></label>
+<button class="tombol" type="submit">Sign in</button>
+<p class="adm-msg" id="msgMasuk" role="status"></p>
+</form>
+
+<div id="dalam" hidden>
+<section class="adm-card" aria-labelledby="hCa">
+<h2 id="hCa">Contract address</h2>
+<p class="adm-hint">Shown in the footer of every page with Copy and GMGN links. Leave it empty until the token is live, and check the address on the chain explorer before you save it.</p>
+<div id="sekarang" class="adm-now" hidden></div>
+<form id="formCa">
+<label>Chain<select id="chain"></select></label>
+<label>Address<input id="alamat" spellcheck="false" autocomplete="off" placeholder="0x… or a Solana address" required></label>
+<label>Ticker <span class="adm-opt">optional</span><input id="simbol" spellcheck="false" autocomplete="off" maxlength="13" placeholder="WCAT"></label>
+<div class="adm-row"><button class="tombol" type="submit">Save address</button><button class="adm-link" id="hapus" type="button" hidden>Remove address</button></div>
+<p class="adm-msg" id="msgCa" role="status"></p>
+</form>
+</section>
+
+<section class="adm-card" aria-labelledby="hLn">
+<h2 id="hLn">Links at the top</h2>
+<p class="adm-hint">X and GitHub icons appear in the top bar once you add a link. Leave one empty to hide it.</p>
+<form id="formLn">
+<label>X<input id="linkX" type="url" spellcheck="false" autocomplete="off" placeholder="https://x.com/yourname"></label>
+<label>GitHub<input id="linkGh" type="url" spellcheck="false" autocomplete="off" placeholder="https://github.com/yourname/weighcat"></label>
+<div class="adm-row"><button class="tombol" type="submit">Save links</button></div>
+<p class="adm-msg" id="msgLn" role="status"></p>
+</form>
+</section>
+
+<section class="adm-card" aria-labelledby="hPw">
+<h2 id="hPw">Password</h2>
+<p class="adm-hint">Make a new random password. The old one stops working and you will be signed out. The new one is shown once, so copy it into your password manager.</p>
+<div class="adm-row"><button class="adm-sec" id="baru" type="button">Make a new password</button><button class="adm-link" id="keluar" type="button">Sign out</button></div>
+<div id="pwBaru" class="adm-now" hidden><code id="pwTeks"></code><button class="adm-sec" id="salin" type="button">Copy</button></div>
+<p class="adm-msg" id="msgPw" role="status"></p>
+</section>
+</div>
+</main>
+<script src="admin.js"></script></body></html>
