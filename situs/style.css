@@ -169,6 +169,7 @@ footer p{flex:1 1 20rem;font-size:.98rem;color:var(--muted)}
 .doc code{font:.92em ui-monospace,Consolas,monospace;background:var(--fur2);padding:.1em .35em;border-radius:6px}
 .doc pre{margin:1rem 0 1.5rem;padding:1rem 1.2rem;overflow-x:auto;background:var(--fur2);border:1px solid var(--line);border-radius:12px;font:.92rem/1.6 ui-monospace,Consolas,monospace}
 .doc pre code{background:none;padding:0}
+.doc td code{overflow-wrap:anywhere}.doc td:first-child:has(code){min-width:10.2rem}
 .doc table{margin:1rem 0 1.5rem}
 .doc th,.doc td{text-align:left;white-space:normal;vertical-align:top;padding:.8rem 1rem .8rem 0}
 .doc .toc{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin:0 0 3rem;padding:0;list-style:none}
@@ -363,6 +364,23 @@ html{scroll-padding-top:76px}
 /* contract address in the footer */
 .ca{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:.8rem 0 0;font-size:.9rem;color:var(--muted)}
 .ca[hidden]{display:none}
+.ca code{overflow-wrap:anywhere;min-width:0}
+.ca.atas{justify-content:center;gap:.35rem .6rem;margin:0 0 .4rem;padding:.45rem .5rem .45rem 1.1rem;max-width:100%;background:#fff;border:1px solid rgba(43,26,23,.25);border-radius:999px}
+.ca.atas>span{color:var(--ink);font-weight:700}
+.dasar.ada-ca .stage{width:min(86vw,clamp(260px,calc(100svh - 526px),460px))}
+@media (max-width:860px){.ca code{font-size:.76rem;padding:.25rem .4rem}.ca.atas{border-radius:22px;padding:.8rem}.ca.atas>span{width:100%}.ca.atas code{font-size:.78rem}.ca.atas button,.ca.atas a{min-height:44px;padding:0 1.1rem}}
 .ca code{font:500 .88rem ui-monospace,Consolas,monospace;color:var(--ink);background:var(--fur2);padding:.25rem .6rem;border-radius:8px}
 .ca button,.ca a{min-height:32px;padding:0 .8rem;border:1px solid rgba(43,26,23,.25);border-radius:999px;background:#fff;color:var(--ink);font:600 .8rem var(--ui);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .ca button:hover,.ca a:hover{background:var(--fur2)}
+
+/* Christmas look, switched on by season.js */
+.salam{display:none}
+.natal .salam{display:grid;place-items:center;max-width:none;min-height:40px;background:#a80f18;color:#fff;font:600 .95rem var(--ui)}
+.natal .tombol{background:#a80f18;color:#fff}
+.natal .tombol:hover{background:#c01823;box-shadow:0 10px 26px rgba(168,15,24,.28)}
+.natal .aksen{color:#a80f18}
+.natal .dasar::before{background-image:url(img/coins-xmas.webp)}
+.natal .dasar .lebar{min-height:calc(100svh - 108px)}
+.natal .dasar .meta{margin-bottom:44px}
+.natal .dasar .stage{--cl:19.57%!important;--ct:-7.85%!important;--cw:61.33%!important;--ch:69.68%!important;width:min(86vw,clamp(260px,calc(100svh - 546px),460px))}
+.natal .dasar.ada-ca .stage{width:min(86vw,clamp(230px,calc(100svh - 610px),460px))}

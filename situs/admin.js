@@ -23,7 +23,7 @@ $("masuk").addEventListener("submit", async e => {
 });
 $("formCa").addEventListener("submit", async e => {
   e.preventDefault(); say("msgCa", "");
-  try { await call("token", "PUT", { chain: $("chain").value, address: $("alamat").value, symbol: $("simbol").value }); show(await call("me")); say("msgCa", "Saved. It now shows in the site footer."); }
+  try { await call("token", "PUT", { chain: $("chain").value, address: $("alamat").value, symbol: $("simbol").value }); show(await call("me")); say("msgCa", "Saved. It now shows at the top of the home page and in every footer. Reload the site to see it."); }
   catch (err) { if (err.status === 401) out(); else say("msgCa", err.message, true); }
 });
 $("hapus").addEventListener("click", async () => {
